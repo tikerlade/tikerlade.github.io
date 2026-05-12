@@ -31,6 +31,10 @@ languages:
           name: Sports
           url: sports/
           weight: 60
+        - identifier: leetcode
+          name: LeetCode
+          url: /leetcode-a4/
+          weight: 65
         - identifier: tags
           name: Tags
           url: tags/
@@ -88,6 +92,10 @@ languages:
           name: Спорт
           url: sports/
           weight: 6
+        - identifier: leetcode
+          name: LeetCode
+          url: /leetcode-a4/
+          weight: 7
         - identifier: tags
           name: Теги
           url: tags/
