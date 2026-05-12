@@ -1,7 +1,9 @@
 # Hugo build output
 /public/
-/resources/
 
-# Hugo build lock
+# Hugo image cache (regenerated from content/)
+/resources/_gen/*
+
+# Hugo build lock + general lock files
 .hugo_build.lock
 *.lock
