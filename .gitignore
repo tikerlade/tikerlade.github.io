@@ -1,2 +1,7 @@
+# Hugo build output
+/public/
+/resources/
+
+# Hugo build lock
+.hugo_build.lock
 *.lock
-/resources/_gen/*

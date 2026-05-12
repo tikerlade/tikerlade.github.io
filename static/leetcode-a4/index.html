@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeetCode → A4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf7f0;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --rule: #d9d2c0;
+    --accent: #8b2c2c;
+    --easy: #2f6f4f;
+    --medium: #b87b00;
+    --hard: #8b2c2c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* ─── Screen toolbar ─── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .toolbar .brand {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    margin-right: auto;
+  }
+
+  .toolbar .brand em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .toolbar input[type="number"] {
+    width: 110px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    background: white;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.95rem;
+    border-radius: 3px;
+  }
+
+  .toolbar input[type="number"]:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  .toolbar button {
+    padding: 8px 16px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Fraunces", serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: opacity 0.15s;
+  }
+
+  .toolbar button:hover { opacity: 0.85; }
+  .toolbar button.secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .toolbar label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  /* ─── Paper sheet ─── */
+  .sheet {
+    max-width: 21cm;
+    margin: 32px auto;
+    padding: 2cm 2cm 2.5cm;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 0 0 1px var(--rule);
+    min-height: 26cm;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .difficulty {
+    font-weight: 600;
+  }
+  .difficulty.Easy   { color: var(--easy); }
+  .difficulty.Medium { color: var(--medium); }
+  .difficulty.Hard   { color: var(--hard); }
+
+  h1.title {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 2.1rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 4px;
+  }
+
+  .title-rule {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 14px 0 28px;
+  }
+
+  .content {
+    font-size: 1.02rem;
+  }
+
+  .content p { margin: 0 0 1em; }
+
+  .content pre,
+  .content code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.88rem;
+  }
+
+  .content pre {
+    background: #f5f1e6;
+    border-left: 3px solid var(--ink);
+    padding: 10px 14px;
+    margin: 14px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    line-height: 1.5;
+  }
+
+  .content code {
+    background: #f5f1e6;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  .content pre code {
+    background: transparent;
+    padding: 0;
+  }
+
+  .content strong { font-weight: 600; }
+  .content em { font-style: italic; }
+
+  .content ul, .content ol {
+    padding-left: 1.4em;
+    margin: 0 0 1em;
+  }
+
+  .content li { margin-bottom: 0.3em; }
+
+  .content sup, .content sub { font-size: 0.75em; }
+
+  .section-label {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 1.8em;
+    margin-bottom: 0.4em;
+    color: var(--ink-soft);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+
+  /* ─── Scratch (handwriting) area ─── */
+  .scratch-page {
+    page-break-before: always;
+    break-before: page;
+    padding: 2cm 2cm 2.5cm;
+    background: white;
+    max-width: 21cm;
+    margin: 24px auto;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 0 0 1px var(--rule);
+    min-height: 26cm;
+  }
+
+  .scratch-title {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin: 0 0 1.5em;
+  }
+
+  .lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 35px,
+      var(--rule) 35px,
+      var(--rule) 36px
+    );
+    min-height: 22cm;
+  }
+
+  /* ─── Empty + loading states ─── */
+  .placeholder {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 80px 20px;
+    font-style: italic;
+  }
+
+  .placeholder.error {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .placeholder .hint {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-style: normal;
+  }
+
+  /* ─── Print rules ─── */
+  @page {
+    size: A4;
+    margin: 1.4cm;
+  }
+
+  @media print {
+    body { background: white; }
+    .toolbar, .no-print { display: none !important; }
+    .sheet, .scratch-page {
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      min-height: 0;
+    }
+    h1.title { font-size: 1.7rem; }
+    .content { font-size: 11pt; }
+    .content pre { font-size: 9.5pt; }
+    a { color: var(--ink); text-decoration: none; }
+    /* Avoid orphaned headings */
+    h2, h3, .section-label { page-break-after: avoid; break-after: avoid; }
+    p, li { orphans: 3; widows: 3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="brand">LeetCode <em>→</em> A4</div>
+  <input id="num" type="number" placeholder="e.g. 140" min="1" max="9999">
+  <button id="load">Load</button>
+  <label><input type="checkbox" id="optTags"> include tags</label>
+  <label><input type="checkbox" id="optHints"> include hints</label>
+  <button id="print" class="secondary">Print</button>
+</div>
+
+<div id="main">
+  <div class="sheet">
+    <div class="placeholder">
+      Enter a problem number above and press <strong>Load</strong>.
+      <div class="hint">Try 1 (Two Sum), 140 (Word Break II), or 279 (Perfect Squares).</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = "https://leetcode-api-pied.vercel.app/problem/";
+
+const $ = id => document.getElementById(id);
+const main = $("main");
+
+$("load").addEventListener("click", loadProblem);
+$("num").addEventListener("keydown", e => { if (e.key === "Enter") loadProblem(); });
+$("print").addEventListener("click", () => window.print());
+$("optTags").addEventListener("change", rerender);
+$("optHints").addEventListener("change", rerender);
+
+let lastData = null;
+
+async function loadProblem() {
+  const n = $("num").value.trim();
+  if (!n) return;
+  showPlaceholder(`Loading problem ${n}…`);
+  try {
+    const r = await fetch(API_BASE + encodeURIComponent(n));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    if (!data || !data.content) throw new Error("Problem has no content (might be premium-only).");
+    lastData = data;
+    rerender();
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+function rerender() {
+  if (!lastData) return;
+  render(lastData);
+}
+
+function render(d) {
+  const showTags  = $("optTags").checked;
+  const showHints = $("optHints").checked;
+  const id        = d.questionFrontendId || d.questionId || "?";
+  const title     = d.title || "(untitled)";
+  const slug      = d.titleSlug || "";
+  const diff      = d.difficulty || "";
+  const content   = d.content || "";
+  const tags      = Array.isArray(d.topicTags) ? d.topicTags : [];
+  const hints     = Array.isArray(d.hints) ? d.hints : [];
+
+  const tagsHtml = showTags && tags.length
+    ? `<div class="section-label">Topics</div>
+       <div class="tags">${tags.map(t => `<span class="tag">${escapeHtml(t.name || t)}</span>`).join("")}</div>`
+    : "";
+
+  const hintsHtml = showHints && hints.length
+    ? `<div class="section-label">Hints</div>
+       <ol>${hints.map(h => `<li>${h}</li>`).join("")}</ol>`
+    : "";
+
+  const url = slug ? `https://leetcode.com/problems/${slug}/` : "";
+
+  main.innerHTML = `
+    <div class="sheet">
+      <div class="meta-row">
+        <span>#${escapeHtml(String(id))}${url ? ` &middot; <a href="${url}" target="_blank" style="color:inherit">leetcode.com/problems/${escapeHtml(slug)}</a>` : ""}</span>
+        <span class="difficulty ${escapeHtml(diff)}">${escapeHtml(diff)}</span>
+      </div>
+      <h1 class="title">${escapeHtml(title)}</h1>
+      <hr class="title-rule">
+      <div class="content">${content}</div>
+      ${tagsHtml}
+      ${hintsHtml}
+    </div>
+    <div class="scratch-page">
+      <div class="scratch-title">Scratch · #${escapeHtml(String(id))}</div>
+      <div class="lines"></div>
+    </div>
+  `;
+}
+
+function showPlaceholder(msg) {
+  main.innerHTML = `<div class="sheet"><div class="placeholder">${escapeHtml(msg)}</div></div>`;
+}
+
+function showError(msg) {
+  main.innerHTML = `<div class="sheet"><div class="placeholder error">
+    Couldn't load that problem.<div class="hint">${escapeHtml(msg)}</div>
+    <div class="hint">Check the number, your connection, or whether the API is reachable.</div>
+  </div></div>`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+</script>
+</body>
+</html>
