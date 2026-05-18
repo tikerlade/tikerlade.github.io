@@ -317,11 +317,12 @@
 
 <script>
 const API_BASE = "https://leetcode-api-pied.vercel.app/problem/";
+const BASE_TITLE = "LeetCode → A4";
 
 const $ = id => document.getElementById(id);
 const main = $("main");
 
-$("load").addEventListener("click", loadProblem);
+$("load").addEventListener("click", () => loadProblem());
 $("num").addEventListener("keydown", e => { if (e.key === "Enter") loadProblem(); });
 $("print").addEventListener("click", () => window.print());
 $("optTags").addEventListener("change", rerender);
@@ -329,9 +330,10 @@ $("optHints").addEventListener("change", rerender);
 
 let lastData = null;
 
-async function loadProblem() {
-  const n = $("num").value.trim();
+async function loadProblem(num) {
+  const n = (num != null ? String(num) : $("num").value).trim();
   if (!n) return;
+  $("num").value = n;
   showPlaceholder(`Loading problem ${n}…`);
   try {
     const r = await fetch(API_BASE + encodeURIComponent(n));
@@ -340,10 +342,27 @@ async function loadProblem() {
     if (!data || !data.content) throw new Error("Problem has no content (might be premium-only).");
     lastData = data;
     rerender();
+    syncLocation(data);
   } catch (err) {
     showError(err.message);
   }
 }
+
+function syncLocation(d) {
+  const id    = d.questionFrontendId || d.questionId || "";
+  const title = d.title || "";
+  if (id) {
+    document.title = `#${id}${title ? " · " + title : ""} — ${BASE_TITLE}`;
+    const url = new URL(window.location.href);
+    url.searchParams.set("p", id);
+    history.replaceState(null, "", url);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const p = new URLSearchParams(window.location.search).get("p");
+  if (p && /^\d+$/.test(p)) loadProblem(p);
+});
 
 function rerender() {
   if (!lastData) return;
